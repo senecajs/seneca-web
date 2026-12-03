@@ -107,7 +107,7 @@ on the mapping pattern, changing the plan, and calling the original
 action:
 
 ```js
-seneca.add('role:web,routes:*', function (msg, done) {
+seneca.add('role:web', function (msg, done) {
   for (const entry of [].concat(msg.routes)) {
     entry.middleware = [].concat(entry.middleware || [], 'stamp')
   }

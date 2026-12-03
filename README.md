@@ -128,7 +128,7 @@ Messages, see [Messages](docs/reference/messages.md):
 
 | Pattern | Purpose |
 | ------- | ------- |
-| `role:web,routes:*` | Map a route plan: `seneca.act('role:web', { routes })`. |
+| `role:web` | Map a route plan: `seneca.act('role:web', { routes })`. |
 | `role:web,set:server` | Change the adapter, context, auth or options; optionally map routes. |
 
 Exports (`seneca.export('web/...')`), see [Exports](docs/reference/api.md):

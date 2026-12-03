@@ -28,10 +28,18 @@ published; its changes are part of this release.
   with no fixed arguments: request messages are not fatal, each one
   starts its own transaction, and route actions run in their own plugin
   context, so their error message templates apply.
+- Route plans are mapped by the pattern `role:web`, which replaces
+  `role:web,routes:*`. Seneca 4 matches only strings, numbers and
+  booleans against a pattern, so `routes:*` never matched a route plan,
+  which is an object or an array. `seneca.act('role:web', { routes })`
+  works as before. A message without `routes` gets the error
+  `Provide routes to map`. Add a prior on `role:web`, not on
+  `role:web,routes:*`.
 - Fix: a `role:web,set:server` message that also carries `routes` now
   stores the new server before mapping the routes. It used to be
   dispatched to `role:web,routes:*`, so the server was used once but not
-  stored. The plugin adds the pattern `role:web,set:server,routes:*`.
+  stored. On Seneca 4 `role:web,set:server` handles it, because it has
+  more properties than `role:web`.
 - Tests: Mocha 12, ESLint 10 with a flat config (`eslint.config.js`),
   new tests for the plugin messages and exports, every test closes its
   Seneca instance. `c8` replaces `nyc` for `npm run coverage`. Tested

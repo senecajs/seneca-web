@@ -29,9 +29,13 @@ handlers that read `err.orig` must read `err` instead.
   delegate as fatal, so `seneca-web` 2.2.x has the problem on Seneca 3
   too. 3.0.0 fixes it by calling adapters with a delegate of the root
   instance.
-* Pattern matching: `routes` sorts before `set` in `role:web,set:server`
-  messages on both versions; the `role:web,set:server,routes:*` pattern
-  of 3.0.0 fixes it.
+* Pattern matching: Seneca 4 matches only strings, numbers and booleans
+  against a pattern, so `role:web,routes:*` of 2.2.x never matches a
+  route plan, and on Seneca 3 a `set:server` message with `routes` went
+  to that pattern because `routes` sorts before `set`. 3.0.0 adds
+  `role:web` for route plans, and `role:web,set:server` handles every
+  `set:server` message. A prior added on `role:web,routes:*` must be
+  added on `role:web` instead.
 * Plugin option handling: both versions walk the options given to
   `use()`, so a context with circular references hangs plugin loading
   on 3.38 and overflows the stack on Seneca 4. Pass such objects with
