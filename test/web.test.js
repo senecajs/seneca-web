@@ -70,7 +70,7 @@ describe('web', () => {
     })
   })
 
-  it('maps routes with role:web,routes:* using the stored server', (done) => {
+  it('maps routes with role:web using the stored server', (done) => {
     const calls = []
     const context = { name: 'stored' }
 
@@ -91,7 +91,7 @@ describe('web', () => {
     })
   })
 
-  it('role:web,routes:* accepts a once off adapter, context and options', (done) => {
+  it('role:web accepts a once off adapter, context and options', (done) => {
     const defaultCalls = []
     const onceCalls = []
     const onceContext = { name: 'once' }
@@ -123,6 +123,24 @@ describe('web', () => {
           assert.equal(defaultCalls[0].context.name, 'default')
           seneca.close(done)
         })
+      })
+    })
+  })
+
+  it('role:web without routes fails and maps nothing', (done) => {
+    const calls = []
+
+    const seneca = Seneca({ log: 'silent' }).use(Web, {
+      adapter: makeAdapter(calls),
+      context: { name: 'stored' },
+      routes: null,
+    })
+
+    seneca.ready(() => {
+      seneca.act('role:web', { context: { name: 'other' } }, (err) => {
+        assert.equal(err.message, 'Provide routes to map')
+        assert.equal(calls.length, 0)
+        seneca.close(done)
       })
     })
   })

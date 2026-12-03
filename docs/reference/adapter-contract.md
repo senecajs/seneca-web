@@ -25,13 +25,13 @@ routes, done)`:
 | Argument | Content |
 | -------- | ------- |
 | `this` | A Seneca instance to send messages with: a delegate of the root instance with no fixed arguments. Messages sent with it are not fatal, each starts a new transaction, and the route actions run in their own plugin context (so their error message templates apply). Keep a reference for the request handlers. |
-| `options` | The adapter options: the plugin's `options` option deep merged over `{ parseBody: true }`, plus `middleware` (the named middleware map) when the `middleware` option was given. A `role:web,routes:*` message may replace it for one call. |
+| `options` | The adapter options: the plugin's `options` option deep merged over `{ parseBody: true }`, plus `middleware` (the named middleware map) when the `middleware` option was given. A `role:web` message may replace it for one call. |
 | `context` | The framework object to register routes on (the `context` option or the one set with `set:server`, or a once off value from the message). May be `null`; the published adapters reply with the error `no context provided` then. |
 | `auth` | The auth provider (the `auth` option), or `null`. Its meaning is up to the adapter. |
 | `routes` | The array of [mapped routes](route-mapping.md#mapped-route). |
 | `done` | Callback `(err, reply)`. Call it exactly once, after all routes are registered. Reply `{ routes }` by convention. |
 
-The adapter is called once per `role:web,routes:*` or `set:server`
+The adapter is called once per `role:web` or `set:server`
 message and once at plugin initialization for the `routes` option. It
 may be called several times with the same context; each call adds the
 routes it receives.

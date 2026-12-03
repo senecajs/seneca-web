@@ -35,7 +35,7 @@ and exits on its own. In a checkout of this repository, first run
 | Reference | Describes |
 | --------- | --------- |
 | [Options](reference/options.md) | Every plugin option, the adapter options, the one configuration per process rule. |
-| [Messages](reference/messages.md) | `role:web,routes:*`, `role:web,set:server`, `init:web`: parameters, replies, errors. |
+| [Messages](reference/messages.md) | `role:web`, `role:web,set:server`, `init:web`: parameters, replies, errors. |
 | [Route mapping](reference/route-mapping.md) | The route plan schema, the mapped route object, path generation. |
 | [Request mapping](reference/request-mapping.md) | How requests become messages and replies become responses, per adapter. |
 | [Adapter contract](reference/adapter-contract.md) | `adapter.call(seneca, options, context, auth, routes, done)` and what an adapter must do. |
@@ -67,9 +67,8 @@ with the page that documents it. The plugin defines no error codes
 | `options.middleware` | adapter option | [Options](reference/options.md#adapter-options), [Use custom middleware](how-to/use-custom-middleware.md) |
 | `options.sink` | adapter option (log adapter) | [Options](reference/options.md#adapter-options), [Adapter contract](reference/adapter-contract.md#the-log-adapter) |
 | `middleware` | plugin option | [Options](reference/options.md), [Use custom middleware](how-to/use-custom-middleware.md) |
-| `role:web,routes:*` | message | [Messages](reference/messages.md#rolewebroutes) |
+| `role:web` | message (was `role:web,routes:*` up to 2.2.2) | [Messages](reference/messages.md#roleweb) |
 | `role:web,set:server` | message | [Messages](reference/messages.md#rolewebsetserver) |
-| `role:web,set:server,routes:*` | message (added in 3.0.0) | [Messages](reference/messages.md#rolewebsetserver) |
 | `init:web` | message (plugin initialization) | [Messages](reference/messages.md#initweb) |
 | `pin` | route plan entry | [Route mapping](reference/route-mapping.md#plan-entry) |
 | `map` | route plan entry | [Route mapping](reference/route-mapping.md#plan-entry) |
@@ -93,8 +92,8 @@ with the page that documents it. The plugin defines no error codes
 | `web/setServer` | export | [Exports](reference/api.md) |
 | `web/context` | export | [Exports](reference/api.md) |
 | `Provide a function as adapter` | error | [Messages](reference/messages.md#rolewebsetserver) |
-| `no context provided` | error (published adapters) | [Messages](reference/messages.md#rolewebroutes) |
-| `expected valid middleware, got <value>` | error (express, connect adapters) | [Messages](reference/messages.md#rolewebroutes) |
+| `no context provided` | error (published adapters) | [Messages](reference/messages.md#roleweb) |
+| `expected valid middleware, got <value>` | error (express, connect adapters) | [Messages](reference/messages.md#roleweb) |
 | `peerDependencies.seneca: ^4.0.0` | package | [Migrate from Seneca 3](how-to/migrate-from-seneca-3.md) |
 | one configuration per process | limit | [Options](reference/options.md#one-configuration-per-process) |
 

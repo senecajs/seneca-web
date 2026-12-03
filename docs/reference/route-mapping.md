@@ -8,7 +8,7 @@ specifies both. For a guided introduction see
 design see [How routes become patterns](../explanation/how-routes-become-patterns.md).
 
 A route plan is accepted by the `routes` [option](options.md), by the
-[`role:web,routes:*` and `role:web,set:server` messages](messages.md),
+[`role:web` and `role:web,set:server` messages](messages.md),
 and by the exported `web/mapRoutes` and `web/setServer`
 [functions](api.md). It is either one *plan entry* or an array of them;
 nested arrays are flattened.

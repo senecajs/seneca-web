@@ -43,19 +43,20 @@ module.exports = function web(options) {
   // would then lose their own error message templates.
   var web_seneca = seneca.root.delegate()
 
-  seneca.add('role:web,routes:*', function (msg, done) {
+  // The route plan is an object or an array, and Seneca 4 matches only
+  // strings, numbers and booleans against a pattern, so routes cannot be
+  // part of the pattern: role:web maps the routes the message carries.
+  seneca.add('role:web', function (msg, done) {
+    if (null == msg.routes) {
+      return done(new Error('Provide routes to map'))
+    }
     mapRoutes.call(web_seneca, msg, done)
   })
 
+  // Has more properties than role:web, so it handles every set:server
+  // message, also one that carries routes: it stores the server and maps
+  // the routes.
   seneca.add('role:web,set:server', function (msg, done) {
-    setServer.call(web_seneca, msg, done)
-  })
-
-  // A set:server message that also carries routes would otherwise be
-  // matched by role:web,routes:* (pattern properties are compared in
-  // alphabetical order and routes sorts before set), so the new server
-  // would be used once but never stored. This more specific pattern wins.
-  seneca.add('role:web,set:server,routes:*', function (msg, done) {
     setServer.call(web_seneca, msg, done)
   })
 

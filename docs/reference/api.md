@@ -6,7 +6,7 @@ loaded (inside `seneca.ready`, or from another plugin loaded afterwards).
 
 | Export | Signature | Purpose |
 | ------ | --------- | ------- |
-| `web/mapRoutes` | `(msg, done)` | Map a route plan and register it with the adapter, exactly like the [`role:web,routes:*` message](messages.md#rolewebroutes). `msg.routes` is the route plan; `msg.adapter`, `msg.context`, `msg.options` and `msg.auth` are once off overrides. `done(err, reply)` receives the adapter's reply. |
+| `web/mapRoutes` | `(msg, done)` | Map a route plan and register it with the adapter, exactly like the [`role:web` message](messages.md#roleweb). `msg.routes` is the route plan; `msg.adapter`, `msg.context`, `msg.options` and `msg.auth` are once off overrides. `done(err, reply)` receives the adapter's reply. |
 | `web/setServer` | `(msg, done)` | Store a new adapter, context, auth and options, exactly like the [`role:web,set:server` message](messages.md#rolewebsetserver), and map `msg.routes` when given. |
 | `web/context` | `()` | Return the current context (the `context` option, or the last one set with `set:server`). `null` when none was set. |
 

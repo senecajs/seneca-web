@@ -43,18 +43,21 @@ path is handed to the framework, whose own syntax (`/:id`, Express 5's
 
 ## The plugin's own patterns
 
-The plugin adds three action patterns. `role:web,routes:*` matches any
-message with `role:web` and a `routes` property; this is why the short
-form `seneca.act('role:web', { routes })` works. `role:web,set:server`
-changes the stored adapter, context, auth and options.
+The plugin adds three action patterns. `role:web` maps the route plan
+that the message carries in `routes`: `seneca.act('role:web', { routes })`.
+`role:web,set:server` changes the stored adapter, context, auth and
+options, and maps the routes of a message that also carries them.
 
-The two interact in a way that took until version 3.0.0 to get right.
-Seneca compares pattern properties in alphabetical order, and `routes`
-sorts before `set`, so a `set:server` message that also carries
-`routes` used to be dispatched to `role:web,routes:*`: the routes were
-mapped with the new context, but the context was never stored. The
-plugin now also adds `role:web,set:server,routes:*`, which has more
-properties and therefore wins, and which runs `setServer`.
+The route plan is not part of a pattern. Seneca 4 matches only strings,
+numbers and booleans against a pattern, so a pattern such as
+`role:web,routes:*`, which versions up to 2.2.2 added, never matches a
+plan, which is an object or an array. Of the two patterns, the one with
+more properties wins, so every `set:server` message goes to
+`role:web,set:server`, also one that carries `routes`. Up to 2.2.2,
+Seneca 3 compared pattern properties in alphabetical order, and `routes`
+sorts before `set`, so such a message was dispatched to
+`role:web,routes:*`: the routes were mapped with the new context, but
+the context was never stored.
 
 The third pattern, `init:web`, is Seneca's plugin initialization hook
 (Seneca sends `role:seneca,plugin:init,init:web`, which matches it). It
