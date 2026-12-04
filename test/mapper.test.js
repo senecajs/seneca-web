@@ -1,17 +1,18 @@
 'use strict'
 
-const assert = require('assert')
+const { describe, it, beforeEach } = require('node:test')
+const assert = require('node:assert/strict')
 const Mapper = require('../lib/mapper')
 
 describe('map-routes', () => {
-  it('handles empty input', (done) => {
+  it('handles empty input', (t, done) => {
     var result = Mapper([])
     assert.equal(result.length, 0)
 
     done()
   })
 
-  it('Missing values are normalized', (done) => {
+  it('Missing values are normalized', (t, done) => {
     const route = {
       pin: 'role:test,cmd:*',
       map: {
@@ -33,7 +34,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('The value of quick maps are not considered', (done) => {
+  it('The value of quick maps are not considered', (t, done) => {
     const route = {
       pin: 'role:test,cmd:*',
       map: {
@@ -50,7 +51,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('fails if no pin is provided', (done) => {
+  it('fails if no pin is provided', (t, done) => {
     const route = {
       map: {
         ping: true,
@@ -63,7 +64,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('can handle custom pins', (done) => {
+  it('can handle custom pins', (t, done) => {
     const route = {
       pin: 'ns:api,handle:*',
       map: {
@@ -79,7 +80,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('can specify custom route alias', (done) => {
+  it('can specify custom route alias', (t, done) => {
     const route = {
       pin: 'role:api,cmd:*',
       map: {
@@ -95,7 +96,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('can specify custom auto reply', (done) => {
+  it('can specify custom auto reply', (t, done) => {
     const route = {
       pin: 'role:api,cmd:*',
       map: {
@@ -112,7 +113,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('prefixes prefix, postfixes postfix, suffixes suffix', (done) => {
+  it('prefixes prefix, postfixes postfix, suffixes suffix', (t, done) => {
     const route = {
       pin: 'role:test,cmd:*',
       prefix: 'api',
@@ -134,7 +135,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('does not need a prefix or postfix', (done) => {
+  it('does not need a prefix or postfix', (t, done) => {
     const route = {
       pin: 'role:test,cmd:*',
       map: {
@@ -149,7 +150,7 @@ describe('map-routes', () => {
     done()
   })
 
-  it('allows overwriting of the key', (done) => {
+  it('allows overwriting of the key', (t, done) => {
     const route = {
       pin: 'role:user,cmd:*',
       map: {
@@ -172,7 +173,7 @@ describe('map-routes', () => {
   describe('specifying middleware', () => {
     let route = null
 
-    beforeEach((done) => {
+    beforeEach((t, done) => {
       route = {
         pin: 'role:api,cmd:*',
         map: {
@@ -184,35 +185,35 @@ describe('map-routes', () => {
       done()
     })
 
-    it('at root, string', (done) => {
+    it('at root, string', (t, done) => {
       route.middleware = 'middleware'
       const result = Mapper(route)
       assert.deepEqual(result[0].middleware, ['middleware'])
       done()
     })
 
-    it('at root, array', (done) => {
+    it('at root, array', (t, done) => {
       route.middleware = ['middleware']
       const result = Mapper(route)
       assert.deepEqual(result[0].middleware, ['middleware'])
       done()
     })
 
-    it('per route, string', (done) => {
+    it('per route, string', (t, done) => {
       route.map.ping.middleware = 'middleware'
       const result = Mapper(route)
       assert.deepEqual(result[0].middleware, ['middleware'])
       done()
     })
 
-    it('per route, array', (done) => {
+    it('per route, array', (t, done) => {
       route.map.ping.middleware = ['middleware']
       const result = Mapper(route)
       assert.deepEqual(result[0].middleware, ['middleware'])
       done()
     })
 
-    it('value overwrites root', (done) => {
+    it('value overwrites root', (t, done) => {
       route.middleware = ['by our powers']
       route.map.ping.middleware = ['combined!']
       const result = Mapper(route)

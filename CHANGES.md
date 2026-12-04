@@ -40,9 +40,9 @@ published; its changes are part of this release.
   dispatched to `role:web,routes:*`, so the server was used once but not
   stored. On Seneca 4 `role:web,set:server` handles it, because it has
   more properties than `role:web`.
-- Tests: Mocha 12, ESLint 10 with a flat config (`eslint.config.js`),
-  new tests for the plugin messages and exports, every test closes its
-  Seneca instance. `c8` replaces `nyc` for `npm run coverage`. Tested
+- Tests: ESLint 10 with a flat config (`eslint.config.js`), new tests
+  for the plugin messages and exports, every test closes its Seneca
+  instance. `c8` replaces `nyc` for `npm run coverage`. Tested
   with Seneca 4.0.0 on Node.js 26.
 - Removed the Travis CI configuration and the `coveralls` script; the
   GitHub Actions workflow is provided as a patch in `.patches/`.
@@ -55,6 +55,12 @@ published; its changes are part of this release.
   @seneca/web-adapter-express` to run the examples.
 - Documentation reorganized (tutorial, how-to guides, reference,
   explanation) under `docs/`, with runnable examples in `docs/examples`.
+- Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict` instead of Mocha 12. The 29 tests are the same,
+  and keep their `done` callbacks. `npm test` runs ESLint, then
+  `node --test`. Mocha, `.mocharc.json` and the Mocha globals in
+  `eslint.config.js` are removed. `npm run coverage` still uses `c8`.
+  The repository has an `.nvmrc` that selects Node.js 24.
 
 ## 2.2.2 04/12/2022
 
