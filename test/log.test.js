@@ -1,11 +1,12 @@
 'use strict'
 
-const assert = require('assert')
+const { describe, it } = require('node:test')
+const assert = require('node:assert/strict')
 const Seneca = require('seneca')
 const Web = require('../')
 
 describe('log adapter', () => {
-  it('logs routes to a sink', (done) => {
+  it('logs routes to a sink', (t, done) => {
     var config = {
       options: {
         sink: (routes) => {
@@ -24,7 +25,7 @@ describe('log adapter', () => {
     var seneca = Seneca({ log: 'test' }).use(Web, config)
   })
 
-  it('logs routes to console by default', (done) => {
+  it('logs routes to console by default', (t, done) => {
     var config = {
       options: {
         sink: null,

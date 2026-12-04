@@ -26,12 +26,4 @@ module.exports = [
       'no-unused-vars': ['error', { args: 'none' }],
     },
   },
-  {
-    files: ['test/**/*.js'],
-    languageOptions: {
-      globals: {
-        ...globals.mocha,
-      },
-    },
-  },
 ]

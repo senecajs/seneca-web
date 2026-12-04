@@ -144,7 +144,9 @@ The [Senecajs org][] encourages open participation. If you feel you can
 help in any way, be it with documentation, examples, extra testing, or
 new features please get in touch.
 
-To run the tests (ESLint, then Mocha) on Node.js 24 or later:
+The tests use the Node.js test runner (`node:test`) with
+`node:assert/strict`. To run them (ESLint, then `node --test`) on
+Node.js 24 or later (`.nvmrc` selects 24):
 
 ```sh
 npm install

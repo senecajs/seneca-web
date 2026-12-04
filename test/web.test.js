@@ -1,6 +1,7 @@
 'use strict'
 
-const assert = require('assert')
+const { describe, it } = require('node:test')
+const assert = require('node:assert/strict')
 const Seneca = require('seneca')
 const Web = require('../')
 
@@ -17,7 +18,7 @@ function pingRoutes(pin) {
 }
 
 describe('web', () => {
-  it('maps the routes given as plugin options through the adapter', (done) => {
+  it('maps the routes given as plugin options through the adapter', (t, done) => {
     const calls = []
     const context = { name: 'ctx' }
     const auth = { authenticate: () => {} }
@@ -45,7 +46,7 @@ describe('web', () => {
     })
   })
 
-  it('exports setServer, mapRoutes and context', (done) => {
+  it('exports setServer, mapRoutes and context', (t, done) => {
     const calls = []
     const context = { name: 'exported' }
 
@@ -70,7 +71,7 @@ describe('web', () => {
     })
   })
 
-  it('maps routes with role:web using the stored server', (done) => {
+  it('maps routes with role:web using the stored server', (t, done) => {
     const calls = []
     const context = { name: 'stored' }
 
@@ -91,7 +92,7 @@ describe('web', () => {
     })
   })
 
-  it('role:web accepts a once off adapter, context and options', (done) => {
+  it('role:web accepts a once off adapter, context and options', (t, done) => {
     const defaultCalls = []
     const onceCalls = []
     const onceContext = { name: 'once' }
@@ -127,7 +128,7 @@ describe('web', () => {
     })
   })
 
-  it('role:web without routes fails and maps nothing', (done) => {
+  it('role:web without routes fails and maps nothing', (t, done) => {
     const calls = []
 
     const seneca = Seneca({ log: 'silent' }).use(Web, {
@@ -145,7 +146,7 @@ describe('web', () => {
     })
   })
 
-  it('role:web,set:server replaces the stored server', (done) => {
+  it('role:web,set:server replaces the stored server', (t, done) => {
     const firstCalls = []
     const secondCalls = []
     const second = { name: 'second' }
@@ -174,7 +175,7 @@ describe('web', () => {
     })
   })
 
-  it('role:web,set:server with routes stores the server and maps the routes', (done) => {
+  it('role:web,set:server with routes stores the server and maps the routes', (t, done) => {
     const calls = []
     const context = { name: 'with-routes' }
 
@@ -197,7 +198,7 @@ describe('web', () => {
     })
   })
 
-  it('role:web,set:server fails when the adapter is not a function', (done) => {
+  it('role:web,set:server fails when the adapter is not a function', (t, done) => {
     const seneca = Seneca({ log: 'test' }).use(Web, {
       adapter: makeAdapter([]),
       routes: null,
@@ -212,7 +213,7 @@ describe('web', () => {
     })
   })
 
-  it('passes adapter errors back to the caller', (done) => {
+  it('passes adapter errors back to the caller', (t, done) => {
     function failing(options, context, auth, routes, done) {
       done(new Error('adapter failed'))
     }
@@ -232,7 +233,7 @@ describe('web', () => {
     })
   })
 
-  it('sends web request messages that are not fatal, each in its own transaction', (done) => {
+  it('sends web request messages that are not fatal, each in its own transaction', (t, done) => {
     const calls = []
 
     // If a request message were fatal, Seneca would close the instance
@@ -262,7 +263,7 @@ describe('web', () => {
     })
   })
 
-  it("keeps the route action's plugin context, so its error templates apply", (done) => {
+  it("keeps the route action's plugin context, so its error templates apply", (t, done) => {
     const calls = []
 
     function shop() {
@@ -294,7 +295,7 @@ describe('web', () => {
     })
   })
 
-  it('makes named middleware available to the adapter as options.middleware', (done) => {
+  it('makes named middleware available to the adapter as options.middleware', (t, done) => {
     const calls = []
     const middleware = { first: () => {}, second: () => {} }
 

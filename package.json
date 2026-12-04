@@ -31,8 +31,8 @@
   "main": "web.js",
   "scripts": {
     "pretest": "eslint .",
-    "test": "mocha",
-    "test-debug": "mocha --inspect-brk --no-timeouts",
+    "test": "node --test --test-timeout=11111 \"test/*.test.js\"",
+    "test-debug": "node --inspect-brk --test --test-isolation=none \"test/*.test.js\"",
     "coverage": "c8 --reporter=html --reporter=text --report-dir=coverage npm test",
     "prettier": "prettier --write --no-semi --single-quote web.js lib/**/*.js test/*.js docs/examples/*.js"
   },
@@ -64,7 +64,6 @@
     "eslint": "^10.12.0",
     "express": "^5.2.1",
     "globals": "^17.13.0",
-    "mocha": "^12.0.3",
     "prettier": "^2.8.0",
     "seneca": "^4.0.0"
   },
