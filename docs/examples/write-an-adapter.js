@@ -17,7 +17,11 @@ function httpAdapter(options, context, auth, routes, done) {
 
   for (const route of routes) {
     for (const method of route.methods) {
-      context.table[method + ' ' + route.path] = function handle(req, res, body) {
+      context.table[method + ' ' + route.path] = function handle(
+        req,
+        res,
+        body
+      ) {
         const url = new URL(req.url, 'http://localhost')
 
         // The message: args carries what the action may need, request$

@@ -238,10 +238,13 @@ describe('web', () => {
 
     // If a request message were fatal, Seneca would close the instance
     // and exit instead of calling back; the stub keeps the process alive.
-    const seneca = Seneca({ log: 'silent', system: { exit: () => {} } }).use(Web, {
-      adapter: makeAdapter(calls),
-      routes: pingRoutes(),
-    })
+    const seneca = Seneca({ log: 'silent', system: { exit: () => {} } }).use(
+      Web,
+      {
+        adapter: makeAdapter(calls),
+        routes: pingRoutes(),
+      }
+    )
 
     seneca.add('role:test,cmd:fail', (msg, reply) => {
       reply(new Error('expected failure'))

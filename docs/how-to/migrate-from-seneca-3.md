@@ -4,7 +4,7 @@ How to move an application that uses seneca-web from Seneca 3 to
 Seneca 4. `seneca-web` 2.2.x runs on Seneca 3, and `@seneca/web` 3.0.0
 runs on Seneca 4 only, so the plugin changes its name with the move.
 The Express and Koa adapters have new names too. Seneca's own guide is
-[Migrate from Seneca 3](https://github.com/senecajs/seneca/blob/master/docs/how-to/migrate-from-seneca-3.md)
+[Migrate from Seneca 3](https://github.com/senecajs/seneca/blob/main/docs/how-to/migrate-from-seneca-3.md)
 in the Seneca repository.
 
 ## 1. Update Node.js, Seneca and the packages

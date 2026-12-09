@@ -47,7 +47,10 @@ const routes = {
     // secure: the request must have req.user, otherwise redirect to fail.
     profile: { GET: true, secure: { fail: '/' } },
     // auth: run the named strategy first; redirect on pass or fail.
-    login: { POST: true, auth: { strategy: 'header', pass: '/profile', fail: '/' } },
+    login: {
+      POST: true,
+      auth: { strategy: 'header', pass: '/profile', fail: '/' },
+    },
   },
 }
 
@@ -73,9 +76,23 @@ seneca.ready(function () {
     const base = 'http://127.0.0.1:' + server.address().port
 
     async function show(method, path, headers) {
-      const res = await fetch(base + path, { method, headers, redirect: 'manual' })
-      const body = 200 === res.status ? await res.json() : 'location: ' + res.headers.get('location')
-      console.log(method, path, headers ? JSON.stringify(headers) : '', '->', res.status, body)
+      const res = await fetch(base + path, {
+        method,
+        headers,
+        redirect: 'manual',
+      })
+      const body =
+        200 === res.status
+          ? await res.json()
+          : 'location: ' + res.headers.get('location')
+      console.log(
+        method,
+        path,
+        headers ? JSON.stringify(headers) : '',
+        '->',
+        res.status,
+        body
+      )
     }
 
     await show('GET', '/')
