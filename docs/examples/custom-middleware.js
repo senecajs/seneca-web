@@ -77,7 +77,13 @@ seneca.ready(function () {
     console.log('GET /ping (with key) ->', res.status, await res.json())
 
     res = await fetch(base + '/time')
-    console.log('GET /time ->', res.status, await res.json(), 'x-example:', res.headers.get('x-example'))
+    console.log(
+      'GET /time ->',
+      res.status,
+      await res.json(),
+      'x-example:',
+      res.headers.get('x-example')
+    )
 
     server.close()
     seneca.close(function () {

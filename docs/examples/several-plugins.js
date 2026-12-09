@@ -92,7 +92,13 @@ seneca.ready(function () {
 
     seneca.act(
       'role:web',
-      { routes: { prefix: '/admin', pin: 'role:admin,cmd:*', map: { version: true } } },
+      {
+        routes: {
+          prefix: '/admin',
+          pin: 'role:admin,cmd:*',
+          map: { version: true },
+        },
+      },
       async function (err) {
         if (err) throw err
         await show('GET', '/admin/version')

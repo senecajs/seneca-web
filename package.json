@@ -34,7 +34,10 @@
     "test": "node --test --test-timeout=11111 \"test/*.test.js\"",
     "test-debug": "node --inspect-brk --test --test-isolation=none \"test/*.test.js\"",
     "coverage": "c8 --reporter=html --reporter=text --report-dir=coverage npm test",
-    "prettier": "prettier --write --no-semi --single-quote web.js lib/**/*.js test/*.js docs/examples/*.js"
+    "prettier": "prettier --write --no-semi --single-quote web.js lib/**/*.js test/*.js docs/examples/*.js",
+    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"` && echo TAG: v$REPO_VERSION && git commit -a --allow-empty -m v$REPO_VERSION && git push && git tag v$REPO_VERSION && git push --tags;",
+    "repo-publish": "npm i --registry=https://registry.npmjs.org && npm run repo-publish-quick",
+    "repo-publish-quick": "npm run prettier && npm test && npm run repo-tag && npm publish --access public --registry=https://registry.npmjs.org"
   },
   "c8": {
     "exclude": [

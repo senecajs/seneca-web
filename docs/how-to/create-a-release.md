@@ -1,24 +1,26 @@
 # Create a release
 
-For maintainers: how to publish a new version of seneca-web to npm.
+For maintainers. A release is published from the head of `main` with
+`npm run repo-publish-quick`.
 
-1. Review the GitHub issues and pull requests; merge or close what
-   belongs to the release.
-2. Update `CHANGES.md` with the version, the date and the notable
-   changes.
-3. On a clean checkout of `master`, run `npm install` and `npm test`
-   on Node.js 24 or later. The tests run against the Seneca version in
-   `devDependencies` (`^4.0.0`). The repository commits no lock file.
-4. Run the examples: `npm install --no-save @seneca/web-adapter-express`,
-   then `for f in docs/examples/*.js; do node $f; done`.
-   Each one exits on its own.
-5. Run `npm version <major|minor|patch> -m "version %s"`. This updates
-   `package.json`, commits, and tags.
-6. Run `git push upstream master --tags`.
-7. Run `npm publish`.
-8. On the [GitHub releases page][Releases], draft a release for the
-   tag, paste the `CHANGES.md` entry, and publish it.
-9. Notify the core maintainers.
+1. Review the GitHub issues and pull requests; merge what belongs in the
+   release.
+2. Add the release to `CHANGES.md` (`## X.Y.Z YYYY-MM-DD` and the notes)
+   and set `"version"` in `package.json` by hand. Do not use
+   `npm version`, which commits and tags by itself.
+3. Run the examples:
+   `npm install --no-save @seneca/web-adapter-express`, then
+   `for f in docs/examples/*.js; do node $f; done`. Each one exits on
+   its own.
+4. In a clean, up-to-date checkout of `main` with the dependencies
+   installed, run `npm run repo-publish-quick`. It runs `prettier` and
+   the tests, then commits everything as `vX.Y.Z` (an empty commit when
+   nothing changed), pushes `main`, tags `vX.Y.Z`, pushes the tag and
+   publishes with `npm publish`. `npm run repo-publish` does the same
+   after a fresh install.
+5. On the [GitHub releases page][Releases], draft a release for the tag,
+   paste the `CHANGES.md` entry and publish it.
+6. Notify the core maintainers.
 
 If the `.patches` folder is still present, apply the workflow patch
 first (`git am .patches/*.patch`) so that continuous integration runs

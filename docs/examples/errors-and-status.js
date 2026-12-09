@@ -80,7 +80,12 @@ seneca.ready(function () {
     console.log('POST /shop/order ->', res.status, await res.json())
 
     res = await fetch(base + '/shop/old', { redirect: 'manual' })
-    console.log('GET /shop/old ->', res.status, 'location:', res.headers.get('location'))
+    console.log(
+      'GET /shop/old ->',
+      res.status,
+      'location:',
+      res.headers.get('location')
+    )
 
     server.close()
     seneca.close(function () {
